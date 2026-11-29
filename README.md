@@ -22,7 +22,23 @@ Designed for students, researchers and engineering practitioners, GeoForge suppo
 | **P2 — Soil Parameters** | Apply overburden and dilatancy corrections to SPT observations where applicable; fit drained Mohr–Coulomb strength parameters from direct-shear data; estimate undrained shear strength from UU triaxial tests. | IS 2131:1981 — Method for Standard Penetration Test for Soils , IS 2720 (Part 13):1986 — Direct Shear Test , IS 2720 (Part 11):1993 |
 | **P3 — Bearing Capacity** | Estimate net ultimate and net safe bearing capacity; examine general and local shear, groundwater effects, inclination and effective‑area corrections; size shallow footings for a selected factor of safety.<br><br>**Key Equations:**<br>Net ultimate bearing capacity $q_{ult}=c' N_c + \gamma' D_f N_q + 0.5 \gamma' B N_{\gamma}$<br>Net safe bearing capacity $q_{safe}=\frac{q_{ult}}{FS}$ | IS 6403:1981 |
 | **P4 — Stress Distribution** | Compute vertical stress increments below rectangular loaded areas; compare centre and corner stresses with the 2:1 approximation; superpose stresses from multiple coplanar loaded areas. <br><br>**Key Equation:** Using Boussinesq’s solution for a point load, the vertical stress $\Delta\sigma_z$ at depth $z$ beneath the centre of a rectangular footing of width $B$ and length $L$ with uniform pressure $q$ is: $\Delta\sigma_z = \frac{q}{4\pi} \left[ \arctan\frac{BL}{z\sqrt{z^2 + B^2 + L^2}} + \frac{Bz}{z^2 + B^2} + \frac{Lz}{z^2 + L^2} \right]$. The simplified 2:1 method approximates $\Delta\sigma_z = \frac{q}{4}$ for depths greater than half the footing dimensions. | Boussinesq theory; 2:1 method |<br><br>**Key Equation:** Using Boussinesq’s solution for a point load, the vertical stress $\Delta\sigma_z$ at depth $z$ beneath the centre of a rectangular footing of width $B$ and length $L$ with uniform pressure $q$ is: $\Delta\sigma_z = \frac{q}{4\pi} \left[ \arctan\frac{BL}{z\sqrt{z^2 + B^2 + L^2}} + \frac{Bz}{z^2 + B^2} + \frac{Lz}{z^2 + L^2} \right]$. The simplified 2:1 method approximates $\Delta\sigma_z = \frac{q}{4}$ for depths greater than half the footing dimensions. | Boussinesq theory; 2:1 method | \n\n**Key Equation:** Using Boussinesq’s solution for a point load, the vertical stress \(\Delta\sigma_z\) at depth \(z\) beneath the centre of a rectangular footing of width \(B\) and length \(L\) with uniform pressure \(q\) is: \[ \Delta\sigma_z = \frac{q}{4\pi} \left[ \arctan\frac{BL}{z\sqrt{z^2 + B^2 + L^2}} + \frac{Bz}{z^2 + B^2} + \frac{Lz}{z^2 + L^2} \right] \] The simplified 2:1 method approximates \(\Delta\sigma_z = \frac{q}{4}\) for depths greater than half the footing dimensions. | Boussinesq theory; 2:1 method |
-| **P5 — Settlement Analysis** | Estimate immediate settlement in granular soils and primary consolidation settlement in clay; explore time-dependent settlement and compare total and differential settlements with selected limits. \n\n**Key Equations:** \n- Immediate settlement for elastic soils: \[ S_i = \frac{q B (1 - \nu^2)}{E_s} I_s \] where \(q\) is applied pressure, \(B\) footing width, \(\nu\) Poisson’s ratio, \(E_s\) soil modulus, and \(I_s\) influence factor (Schmertmann). \n- Primary consolidation settlement: \[ S_c = \frac{C_c H}{1+e_0} \log \frac{\sigma'_f + \Delta\sigma}{\sigma'_f} \] where \(C_c\) is compression index, \(H\) layer thickness, \(e_0\) initial void ratio, \(\sigma'_f\) pre‑consolidation pressure, and \(\Delta\sigma\) applied stress increment. | Schmertmann et al. (1978); Terzaghi 1-D consolidation; IS 8009:1976; IS 1904:1986 |
+### P5 — Key Settlement Equations
+
+**1. Immediate Settlement (Elastic / Undrained)**
+
+$$
+S_i = \frac{\Delta q \, B \, (1 - \nu^2)}{E_s} \, I_f
+$$
+
+where $\Delta q$ is net applied foundation pressure increment (or $q$ for surface loading), $B$ is footing width (or least lateral dimension), $\nu$ is Poisson's ratio, $E_s$ is soil elastic modulus (often undrained modulus $E_u$ for saturated clays), and $I_f$ is the influence factor accounting for footing shape, rigidity, and embedment depth (distinct from Schmertmann's $I_z$ strain-influence factor).
+
+**2. Primary Consolidation Settlement (Normally Consolidated Clay)**
+
+$$
+S_c = \frac{C_c \, H_0}{1 + e_0} \log_{10}\!\left(\frac{\sigma'_{v0} + \Delta\sigma'_v}{\sigma'_{v0}}\right)
+$$
+
+where $C_c$ is compression index, $H_0$ is initial compressible clay layer thickness, $e_0$ is initial void ratio, $\sigma'_{v0}$ is initial effective vertical overburden stress at mid-layer, and $\Delta\sigma'_v$ is the vertical effective stress increment (not pre-consolidation pressure $\sigma'_c$ or $\sigma'_p$, which applies to overconsolidated clay).
 ## Geotechnical equations reference
 
 The equations below are presented as display mathematics. On GitHub, use
