@@ -20,9 +20,9 @@ Designed for students, researchers and engineering practitioners, GeoForge suppo
 | :--- | :--- | :--- |
 | **P1 — Soil Profile** | Build and visualize layered soil profiles; define borehole details, soil classifications, unit weights, strength, stiffness and consolidation parameters; specify measured and design groundwater levels. | IS 1498 |
 | **P2 — Soil Parameters** | Apply overburden and dilatancy corrections to SPT observations where applicable; fit drained Mohr–Coulomb strength parameters from direct-shear data; estimate undrained shear strength from UU triaxial tests. | IS 2131:1981 — Method for Standard Penetration Test for Soils , IS 2720 (Part 13):1986 — Direct Shear Test , IS 2720 (Part 11):1993 |
-| **P3 — Bearing Capacity** | Estimate net ultimate and net safe bearing capacity; examine general and local shear, groundwater effects, inclination and effective-area corrections; size shallow footings for a selected factor of safety. | IS 6403:1981 |
-| **P4 — Stress Distribution** | Compute vertical stress increments below rectangular loaded areas; compare centre and corner stresses with the 2:1 approximation; superpose stresses from multiple coplanar loaded areas. | Boussinesq theory; 2:1 method |
-| **P5 — Settlement Analysis** | Estimate immediate settlement in granular soils and primary consolidation settlement in clay; explore time-dependent settlement and compare total and differential settlements with selected limits. | Schmertmann et al. (1978); Terzaghi 1-D consolidation; IS 8009:1976; IS 1904:1986 |
+| **P3 — Bearing Capacity** | Estimate net ultimate and net safe bearing capacity; examine general and local shear, groundwater effects, inclination and effective-area corrections; size shallow footings for a selected factor of safety. \n\n**Key Equation:** The net ultimate bearing capacity \(q_{ult}\) for a strip footing is given by \[ q_{ult} = c' N_c + \gamma' D_f N_q + 0.5 \gamma' B N_\gamma \] where \(c'\) is effective cohesion, \(\gamma'\) effective unit weight, \(D_f\) effective depth, \(B\) footing width, and \(N_c, N_q, N_\gamma\) are bearing capacity factors based on soil friction angle. The net safe bearing capacity \(q_{safe}\) is obtained by dividing \(q_{ult}\) by the factor of safety \(FS\). | IS 6403:1981 |
+| **P4 — Stress Distribution** | Compute vertical stress increments below rectangular loaded areas; compare centre and corner stresses with the 2:1 approximation; superpose stresses from multiple coplanar loaded areas. \n\n**Key Equation:** Using Boussinesq’s solution for a point load, the vertical stress \(\Delta\sigma_z\) at depth \(z\) beneath the centre of a rectangular footing of width \(B\) and length \(L\) with uniform pressure \(q\) is: \[ \Delta\sigma_z = \frac{q}{4\pi} \left[ \arctan\frac{BL}{z\sqrt{z^2 + B^2 + L^2}} + \frac{Bz}{z^2 + B^2} + \frac{Lz}{z^2 + L^2} \right] \] The simplified 2:1 method approximates \(\Delta\sigma_z = \frac{q}{4}\) for depths greater than half the footing dimensions. | Boussinesq theory; 2:1 method |
+| **P5 — Settlement Analysis** | Estimate immediate settlement in granular soils and primary consolidation settlement in clay; explore time-dependent settlement and compare total and differential settlements with selected limits. \n\n**Key Equations:** \n- Immediate settlement for elastic soils: \[ S_i = \frac{q B (1 - \nu^2)}{E_s} I_s \] where \(q\) is applied pressure, \(B\) footing width, \(\nu\) Poisson’s ratio, \(E_s\) soil modulus, and \(I_s\) influence factor (Schmertmann). \n- Primary consolidation settlement: \[ S_c = \frac{C_c H}{1+e_0} \log \frac{\sigma'_f + \Delta\sigma}{\sigma'_f} \] where \(C_c\) is compression index, \(H\) layer thickness, \(e_0\) initial void ratio, \(\sigma'_f\) pre‑consolidation pressure, and \(\Delta\sigma\) applied stress increment. | Schmertmann et al. (1978); Terzaghi 1-D consolidation; IS 8009:1976; IS 1904:1986 |
 
 ## Getting started
 
@@ -76,6 +76,9 @@ flowchart LR
     P4 --> P5["P5 · Settlement"]
 ```
 
+> **Note:** Each module builds on the previous one, allowing you to progress from basic site characterization to detailed foundation performance prediction.
+
+
 The diagram represents a recommended analysis sequence, not automatic transfer of every calculated result.
 
 1. **Define site conditions:** Enter soil-layer boundaries, soil properties and groundwater depths in P1. Replace illustrative defaults with verified site data.
@@ -127,12 +130,14 @@ GeoTech-Platform/
 
 | Technology | Role |
 | :--- | :--- |
-| Python | Application logic and engineering calculations |
-| Streamlit | Browser-based user interface and session state |
-| NumPy / SciPy | Numerical computation |
-| Pandas | Input tables and result summaries |
-| Matplotlib | Soil-profile and laboratory-data plots |
-| Plotly | Interactive engineering charts |
+| Python | Core application logic, numerical methods, and data handling |
+| Streamlit | Interactive web UI, session management, and rapid prototyping |
+| NumPy / SciPy | High‑performance linear algebra, optimization, and scientific routines |
+| Pandas | Structured data ingestion, validation, and tabular result presentation |
+| Matplotlib | Static visualisations of soil profiles, stress cones, and settlement curves |
+| Plotly | Dynamic, zoomable charts for real‑time sensitivity studies |
+| Jinja2 (optional) | Template rendering for custom report generation |
+| GitHub Actions (optional) | Automated testing and CI/CD for deployment |
 
 See [`requirements.txt`](requirements.txt) for the actual package requirements.
 
