@@ -15,13 +15,14 @@ import matplotlib.patches as mpatches
 import pandas as pd
 
 from utils.demo_data import demo_notice
-from utils.constants import init_session_state, SOIL_SYMBOLS, DEFAULT_LAYER
+from utils.constants import init_session_state, inject_custom_css, SOIL_SYMBOLS, DEFAULT_LAYER
 from utils.bearing_capacity import GAMMA_W, validate_profile
 
 st.set_page_config(page_title="P1 — Soil Profile", layout="wide")
 
 # ── Session state ────────────────────────────────────────────────────────────
 init_session_state()
+inject_custom_css()
 demo_notice(st)
 
 # Persistent layer identities prevent widget values from moving to the wrong

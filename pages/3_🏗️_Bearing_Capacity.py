@@ -10,7 +10,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from utils.demo_data import demo_notice
-from utils.constants import init_session_state
+from utils.constants import init_session_state, inject_custom_css
 from utils.bearing_capacity import (
     net_ultimate_bearing_capacity,
     net_safe_bearing_capacity,
@@ -29,6 +29,7 @@ st.set_page_config(
     layout="wide",
 )
 init_session_state()
+inject_custom_css()
 demo_notice(st)
 
 st.title("🏗️ P3 — Bearing Capacity (IS 6403:1981)")

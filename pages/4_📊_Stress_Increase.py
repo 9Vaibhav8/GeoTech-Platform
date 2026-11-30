@@ -18,7 +18,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from utils.demo_data import demo_notice
-from utils.constants import init_session_state
+from utils.constants import init_session_state, inject_custom_css
 from utils.bearing_capacity import validate_profile
 from utils.stress_increase import (
     stress_increase_centre,
@@ -33,6 +33,7 @@ from utils.stress_increase import (
 # ── Page config ────────────────────────────────────────────────────────────
 st.set_page_config(page_title="P4 – Stress Increase", page_icon="📊", layout="wide")
 init_session_state()
+inject_custom_css()
 demo_notice(st)
 
 st.title("📊 P4 — Vertical Stress Increase")

@@ -22,7 +22,7 @@ import plotly.express as px
 import streamlit as st
 
 from utils.demo_data import demo_notice, OEDOMETER
-from utils.constants import init_session_state
+from utils.constants import init_session_state, inject_custom_css
 from utils.settlement import (
     schmertmann_settlement,
     total_consolidation_settlement,
@@ -35,6 +35,7 @@ import copy
 
 st.set_page_config(page_title="P5 – Settlement", page_icon="📐", layout="wide")
 init_session_state()
+inject_custom_css()
 demo_notice(st)
 
 SEC_PER_YEAR = 365.25 * 24 * 3600

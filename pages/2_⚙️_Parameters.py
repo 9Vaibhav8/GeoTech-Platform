@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 import streamlit as st
 
 from utils.demo_data import demo_notice
-from utils.constants import init_session_state
+from utils.constants import init_session_state, inject_custom_css
 from utils.spt_corrections import (
     SOIL_CLASSES, MAX_CHART_STRESS_KPA, build_default_spt_records,
     correct_spt_records, apply_spt_to_layers, fit_mohr_coulomb, fit_uu_cu,
@@ -19,6 +19,7 @@ from utils.bearing_capacity import validate_profile
 
 st.set_page_config(page_title="P2 — Parameters (IS 2131:1981)", layout="wide")
 init_session_state()
+inject_custom_css()
 demo_notice(st)
 st.title("⚙️ P2 — SPT Corrections & Parameter Fitting")
 st.caption("IS 2131:1981 SPT N corrections · Direct shear OLS · UU triaxial | SI units")

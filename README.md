@@ -77,12 +77,12 @@ $$
 
 where:
 
--   (S_i) = immediate settlement
--   \(q\) = applied foundation pressure
--   \(B\) = footing width
--   (`\nu`{=tex}) = Poisson's ratio
--   (E_s) = soil modulus of elasticity
--   (I_s) = influence factor
+-   $S_i$ = immediate settlement
+-   $q$ = applied foundation pressure
+-   $B$ = footing width
+-   $\nu$ = Poisson's ratio
+-   $E_s$ = soil modulus of elasticity
+-   $I_s$ = influence factor
 
 ### Primary consolidation settlement
 
@@ -97,13 +97,12 @@ $$
 
 where:
 
--   (S_c) = primary consolidation settlement
--   (C_c) = compression index
--   \(H\) = thickness of the compressible layer
--   (e_0) = initial void ratio
--   (`\sigma`{=tex}'\_0) = initial effective vertical stress
--   (`\Delta`{=tex}`\sigma`{=tex}) = increase in effective vertical
-    stress
+-   $S_c$ = primary consolidation settlement
+-   $C_c$ = compression index
+-   $H$ = thickness of the compressible layer
+-   $e_0$ = initial void ratio
+-   $\sigma'_0$ = initial effective vertical stress
+-   $\Delta\sigma$ = increase in effective vertical stress
 
 For an overconsolidated soil or a stress path crossing the
 preconsolidation pressure, the appropriate recompression and

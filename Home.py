@@ -3,7 +3,7 @@
 from pathlib import Path
 
 import streamlit as st
-from utils.constants import init_session_state
+from utils.constants import init_session_state, inject_custom_css
 from utils.demo_data import BOREHOLES, DIRECT_SHEAR, UU, ASSUMPTIONS, load_demo, reset_generic
 
 
@@ -14,6 +14,8 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 init_session_state()
+inject_custom_css()
+
 
 
 ROOT = Path(__file__).resolve().parent
@@ -113,13 +115,53 @@ with st.sidebar:
     st.caption("For learning and preliminary analysis. Verify inputs, assumptions and applicable standards before design use.")
 
 
-st.caption("GEOTECHNICAL ENGINEERING  /  SHALLOW FOUNDATIONS")
-st.title("GeoForge")
-st.markdown("### Geotechnical Analysis & Foundation Design")
-st.write(
-    "Analyze soil conditions, assess shallow foundation capacity and estimate "
-    "settlement in one integrated workspace. Configure the soil profile, "
-    "groundwater, footing geometry and loads for your own site."
+# ── Hero banner ──────────────────────────────────────────────────────────────
+st.markdown(
+    """
+    <div style="
+        background: linear-gradient(135deg, rgba(2,119,189,0.15) 0%, rgba(79,195,247,0.08) 50%, rgba(255,213,79,0.08) 100%);
+        border: 1px solid rgba(79,195,247,0.15);
+        border-radius: 20px;
+        padding: 2.5rem 2rem 2rem;
+        margin-bottom: 1.5rem;
+        backdrop-filter: blur(12px);
+        position: relative;
+        overflow: hidden;
+    ">
+        <div style="
+            position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, #0277bd, #4fc3f7, #ffd54f, #4fc3f7, #0277bd);
+            background-size: 200% 100%;
+            animation: shimmer 3s linear infinite;
+        "></div>
+        <p style="
+            color: #78909c; font-size: 0.75rem; text-transform: uppercase;
+            letter-spacing: 3px; margin-bottom: 0.5rem; font-weight: 600;
+        ">Geotechnical Engineering &nbsp;/&nbsp; Shallow Foundations</p>
+        <h1 style="
+            background: linear-gradient(135deg, #4fc3f7 0%, #81d4fa 40%, #ffd54f 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            background-clip: text; font-size: 3rem; font-weight: 900;
+            margin: 0 0 0.3rem 0; letter-spacing: -1px;
+        ">🏗️ GeoForge</h1>
+        <p style="
+            color: #b3e5fc; font-size: 1.15rem; font-weight: 500;
+            margin-bottom: 1rem;
+        ">Geotechnical Analysis &amp; Foundation Design</p>
+        <p style="color: #90a4ae; font-size: 0.95rem; line-height: 1.6; max-width: 800px;">
+            Analyze soil conditions, assess shallow foundation capacity and estimate
+            settlement in one integrated workspace. Configure the soil profile,
+            groundwater, footing geometry and loads for your own site.
+        </p>
+    </div>
+    <style>
+        @keyframes shimmer {
+            0%   { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+    """,
+    unsafe_allow_html=True,
 )
 
 st.warning(
@@ -228,4 +270,24 @@ with st.expander("Methods, applicability and limitations"):
     )
 
 st.markdown("---")
-st.caption("GeoForge · Geotechnical analysis toolkit · SI units: m, kN, kPa, mm and seconds/years as indicated")
+st.markdown(
+    """
+    <div class="geo-footer" style="
+        text-align: center; padding: 1.5rem 0; margin-top: 1rem;
+    ">
+        <p style="
+            color: #4fc3f7; font-weight: 700; font-size: 1rem;
+            margin-bottom: 0.3rem; letter-spacing: 1px;
+        ">🏗️ GeoForge</p>
+        <p style="
+            color: #546e7a; font-size: 0.8rem; letter-spacing: 0.5px;
+        ">Geotechnical analysis toolkit · SI units: m, kN, kPa, mm and seconds/years as indicated</p>
+        <div style="
+            width: 60px; height: 2px; margin: 0.8rem auto 0;
+            background: linear-gradient(90deg, #0277bd, #4fc3f7, #ffd54f);
+            border-radius: 2px;
+        "></div>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
